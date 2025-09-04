@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thông tin thuốc - Khoa Ngoại</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #f2f2f2;
+    }
+    tr:nth-child(even) {
+      background: #fafafa;
+    }
+  </style>
+</head>
+<body>
+  <h1>Danh mục thuốc - Khoa Ngoại</h1>
+  <table id="dataTable">
+    <thead id="tableHead"></thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <script>
+    // Thay link này bằng URL Web App của bạn (/exec)
+    const apiUrl = "https://script.google.com/macros/s/AKfycbwuI26UkROJIMXzj8jbhRm_eu76TIbvU6Fvn80jEwrLyt39itY1zOGIv2hTM5KObD7H1Q/exec";
+
+    fetch(apiUrl)
+      .then(response => response.json())
+      .then(data => {
+        if (data.length > 0) {
+          const headers = Object.keys(data[0]);
+
+          // tạo tiêu đề bảng
+          let headerHTML = "<tr>";
+          headers.forEach(h => {
+            headerHTML += `<th>${h}</th>`;
+          });
+          headerHTML += "</tr>";
+          document.getElementById("tableHead").innerHTML = headerHTML;
+
+          // tạo nội dung bảng
+          let bodyHTML = "";
+          data.forEach(row => {
+            bodyHTML += "<tr>";
+            headers.forEach(h => {
+              bodyHTML += `<td>${row[h] ?? ""}</td>`;
+            });
+            bodyHTML += "</tr>";
+          });
+          document.getElementById("tableBody").innerHTML = bodyHTML;
+        }
+      })
+      .catch(error => console.error("Lỗi khi lấy dữ liệu:", error));
+  </script>
+</body>
+</html>
